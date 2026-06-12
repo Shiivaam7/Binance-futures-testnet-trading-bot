@@ -1,0 +1,140 @@
+2026-06-12 12:36:25 | ERROR | cli | Trading bot execution failed.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\cli.py", line 52, in main
+    params = validate_order_params(
+        symbol=args.symbol,
+    ...<3 lines>...
+        price=args.price,
+    )
+  File "D:\project\trading_bot\bot\validators.py", line 83, in validate_order_params
+    normalized_symbol = validate_symbol(symbol)
+  File "D:\project\trading_bot\bot\validators.py", line 18, in validate_symbol
+    raise ValidationError(
+        "Invalid symbol format. Use a Binance Futures USDT pair such as BTCUSDT."
+    )
+bot.exceptions.ValidationError: Invalid symbol format. Use a Binance Futures USDT pair such as BTCUSDT.
+2026-06-12 13:05:52 | INFO | orders | Preparing MARKET order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'price': None}
+2026-06-12 13:05:52 | INFO | client | Binance Futures Testnet REST client initialized successfully.
+2026-06-12 13:05:52 | INFO | client | Submitting Binance order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-06-12 13:05:55 | ERROR | orders | Failed to place MARKET order.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\bot\orders.py", line 32, in place_market_order
+    response = client.create_order(
+        symbol=params["symbol"],
+    ...<2 lines>...
+        quantity=params["quantity"],
+    )
+  File "D:\project\trading_bot\bot\client.py", line 91, in create_order
+    return self._request("POST", "/order", params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\bot\client.py", line 63, in _request
+    raise BinanceAPIError(f"Binance API error: {error_message}")
+bot.exceptions.BinanceAPIError: Binance API error: Invalid API-key, IP, or permissions for action
+2026-06-12 13:05:55 | ERROR | cli | Trading bot execution failed.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\bot\orders.py", line 32, in place_market_order
+    response = client.create_order(
+        symbol=params["symbol"],
+    ...<2 lines>...
+        quantity=params["quantity"],
+    )
+  File "D:\project\trading_bot\bot\client.py", line 91, in create_order
+    return self._request("POST", "/order", params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\bot\client.py", line 63, in _request
+    raise BinanceAPIError(f"Binance API error: {error_message}")
+bot.exceptions.BinanceAPIError: Binance API error: Invalid API-key, IP, or permissions for action
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\project\trading_bot\cli.py", line 63, in main
+    response = place_market_order(params["symbol"], params["side"], params["quantity"])
+  File "D:\project\trading_bot\bot\orders.py", line 44, in place_market_order
+    raise OrderPlacementError(str(exc)) from exc
+bot.exceptions.OrderPlacementError: Binance API error: Invalid API-key, IP, or permissions for action
+2026-06-12 13:17:47 | INFO | orders | Preparing MARKET order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'price': None}
+2026-06-12 13:17:47 | INFO | client | Binance Futures Testnet REST client initialized successfully.
+2026-06-12 13:17:47 | INFO | client | Submitting Binance order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-06-12 13:17:48 | ERROR | orders | Failed to place MARKET order.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\bot\orders.py", line 32, in place_market_order
+    response = client.create_order(
+        symbol=params["symbol"],
+    ...<2 lines>...
+        quantity=params["quantity"],
+    )
+  File "D:\project\trading_bot\bot\client.py", line 91, in create_order
+    return self._request("POST", "/order", params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\bot\client.py", line 63, in _request
+    raise BinanceAPIError(f"Binance API error: {error_message}")
+bot.exceptions.BinanceAPIError: Binance API error: Invalid API-key, IP, or permissions for action
+2026-06-12 13:17:48 | ERROR | cli | Trading bot execution failed.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\bot\orders.py", line 32, in place_market_order
+    response = client.create_order(
+        symbol=params["symbol"],
+    ...<2 lines>...
+        quantity=params["quantity"],
+    )
+  File "D:\project\trading_bot\bot\client.py", line 91, in create_order
+    return self._request("POST", "/order", params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\bot\client.py", line 63, in _request
+    raise BinanceAPIError(f"Binance API error: {error_message}")
+bot.exceptions.BinanceAPIError: Binance API error: Invalid API-key, IP, or permissions for action
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\project\trading_bot\cli.py", line 63, in main
+    response = place_market_order(params["symbol"], params["side"], params["quantity"])
+  File "D:\project\trading_bot\bot\orders.py", line 44, in place_market_order
+    raise OrderPlacementError(str(exc)) from exc
+bot.exceptions.OrderPlacementError: Binance API error: Invalid API-key, IP, or permissions for action
+2026-06-12 13:20:38 | INFO | orders | Preparing MARKET order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'price': None}
+2026-06-12 13:20:38 | INFO | client | Binance Futures Testnet REST client initialized successfully.
+2026-06-12 13:20:38 | INFO | client | Submitting Binance order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-06-12 13:20:38 | ERROR | orders | Failed to place MARKET order.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\bot\orders.py", line 32, in place_market_order
+    response = client.create_order(
+        symbol=params["symbol"],
+    ...<2 lines>...
+        quantity=params["quantity"],
+    )
+  File "D:\project\trading_bot\bot\client.py", line 91, in create_order
+    return self._request("POST", "/order", params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\bot\client.py", line 63, in _request
+    raise BinanceAPIError(f"Binance API error: {error_message}")
+bot.exceptions.BinanceAPIError: Binance API error: Invalid API-key, IP, or permissions for action
+2026-06-12 13:20:38 | ERROR | cli | Trading bot execution failed.
+Traceback (most recent call last):
+  File "D:\project\trading_bot\bot\orders.py", line 32, in place_market_order
+    response = client.create_order(
+        symbol=params["symbol"],
+    ...<2 lines>...
+        quantity=params["quantity"],
+    )
+  File "D:\project\trading_bot\bot\client.py", line 91, in create_order
+    return self._request("POST", "/order", params)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\bot\client.py", line 63, in _request
+    raise BinanceAPIError(f"Binance API error: {error_message}")
+bot.exceptions.BinanceAPIError: Binance API error: Invalid API-key, IP, or permissions for action
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\project\trading_bot\cli.py", line 63, in main
+    response = place_market_order(params["symbol"], params["side"], params["quantity"])
+  File "D:\project\trading_bot\bot\orders.py", line 44, in place_market_order
+    raise OrderPlacementError(str(exc)) from exc
+bot.exceptions.OrderPlacementError: Binance API error: Invalid API-key, IP, or permissions for action
+2026-06-12 13:25:32 | INFO | orders | Preparing MARKET order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'price': None}
+2026-06-12 13:25:32 | INFO | client | Binance Futures Testnet REST client initialized successfully.
+2026-06-12 13:25:32 | INFO | client | Submitting Binance order request: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001}
+2026-06-12 13:25:33 | INFO | client | Binance Futures Testnet response: {'orderId': 15006027777, 'symbol': 'BTCUSDT', 'status': 'NEW', 'clientOrderId': 'Masb7JRyPovknE9OjPXV6L', 'price': '0.00', 'origQty': '0.0010', 'executedQty': '0.0000', 'cumQty': '0.0000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1781250933392}
+2026-06-12 13:25:33 | INFO | orders | MARKET order placed successfully: {'order_id': 15006027777, 'status': 'NEW', 'side': 'BUY', 'symbol': 'BTCUSDT', 'type': 'MARKET', 'executed_qty': '0.0000', 'avg_price': None, 'price': '0.00', 'orig_qty': '0.0010', 'client_order_id': 'Masb7JRyPovknE9OjPXV6L'}
